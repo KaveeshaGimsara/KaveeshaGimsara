@@ -1,0 +1,59 @@
+/* GitHub Minimalist Flower Theme — Contribution Calendar Only */
+
+.ContributionCalendar-grid .ContributionCalendar-day[data-level],
+[id^="contribution-graph-legend-level-"] {
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+/* Inactive days: subtle dark flower outline */
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="0"],
+#contribution-graph-legend-level-0 {
+  background-color: var(--contribution-default-borderColor-0, rgba(139, 148, 158, 0.28)) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.05' d='M6 1.2a1.9 1.9 0 0 1 1.9 1.9c0 .7-.4 1.3-1 1.6.3-.6.9-1 1.6-1a1.9 1.9 0 0 1 0 3.8c-.7 0-1.3-.4-1.6-1 .6.3 1 .9 1 1.6a1.9 1.9 0 0 1-3.8 0c0-.7.4-1.3 1-1.6-.3.6-.9 1-1.6 1a1.9 1.9 0 0 1 0-3.8c.7 0 1.3.4 1.6 1-.6-.3-1-.9-1-1.6A1.9 1.9 0 0 1 6 1.2Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.05' d='M6 1.2a1.9 1.9 0 0 1 1.9 1.9c0 .7-.4 1.3-1 1.6.3-.6.9-1 1.6-1a1.9 1.9 0 0 1 0 3.8c-.7 0-1.3-.4-1.6-1 .6.3 1 .9 1 1.6a1.9 1.9 0 0 1-3.8 0c0-.7.4-1.3 1-1.6-.3.6-.9 1-1.6 1a1.9 1.9 0 0 1 0-3.8c.7 0 1.3.4 1.6 1-.6-.3-1-.9-1-1.6A1.9 1.9 0 0 1 6 1.2Z'/%3E%3C/svg%3E");
+}
+
+/* Active days: symmetrical four-petal clover flower using GitHub's native intensity colors */
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="1"],
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="2"],
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="3"],
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="4"],
+#contribution-graph-legend-level-1,
+#contribution-graph-legend-level-2,
+#contribution-graph-legend-level-3,
+#contribution-graph-legend-level-4 {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='3.2' r='2.35' fill='%23000'/%3E%3Ccircle cx='8.8' cy='6' r='2.35' fill='%23000'/%3E%3Ccircle cx='6' cy='8.8' r='2.35' fill='%23000'/%3E%3Ccircle cx='3.2' cy='6' r='2.35' fill='%23000'/%3E%3Ccircle cx='6' cy='6' r='1.3' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='3.2' r='2.35' fill='%23000'/%3E%3Ccircle cx='8.8' cy='6' r='2.35' fill='%23000'/%3E%3Ccircle cx='6' cy='8.8' r='2.35' fill='%23000'/%3E%3Ccircle cx='3.2' cy='6' r='2.35' fill='%23000'/%3E%3Ccircle cx='6' cy='6' r='1.3' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* Subtle blooming animation on hover */
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="0"]:hover {
+  transform: scale(1.14);
+}
+
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="1"]:hover,
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="2"]:hover,
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="3"]:hover,
+.ContributionCalendar-grid .ContributionCalendar-day[data-level="4"]:hover {
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ContributionCalendar-grid .ContributionCalendar-day[data-level],
+  [id^="contribution-graph-legend-level-"] {
+    transition: none;
+  }
+  .ContributionCalendar-grid .ContributionCalendar-day[data-level]:hover {
+    transform: none;
+  }
+}

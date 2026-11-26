@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Floral Contribution Calendar",
+  "version": "1.0.0",
+  "description": "Transforms the GitHub contribution calendar on github.com/kaveeshagimsara into a minimalist symmetrical four-petal flower theme.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/kaveeshagimsara*",
+        "https://github.com/KaveeshaGimsara*"
+      ],
+      "css": ["flower-calendar.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
