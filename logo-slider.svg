@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="72" viewBox="0 0 800 72" role="img" aria-labelledby="slider-title slider-desc">
+  <title id="slider-title">Infinite Technology Conveyor</title>
+  <desc id="slider-desc">Seamless infinite horizontal marquee of core technologies: Next.js, React, Tailwind CSS, GSAP, Three.js, Firebase, Python, and Linux.</desc>
+  <defs>
+    <linearGradient id="edge-fade-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="90%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <mask id="edge-fade-mask">
+      <rect x="0" y="0" width="800" height="72" fill="url(#edge-fade-grad)"/>
+    </mask>
+
+    <style>
+      .pill-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .marquee-track {
+        animation: scroll 20s linear infinite;
+        will-change: transform;
+      }
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-1008px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+          animation: none;
+        }
+      }
+    </style>
+
+    <!-- Reusable Technology Sequence (Total width = 1008px including trailing 14px gap) -->
+    <g id="tech-sequence">
+      <!-- 1. Next.js (w=112, x=0) -->
+      <g transform="translate(0, 14)">
+        <rect width="112" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <circle cx="24" cy="22" r="10" fill="none" stroke="#F0F6FC" stroke-width="1.4"/>
+        <path d="M 20 27 L 20 17 L 28.5 28.5 M 28 17 L 28 23.5" fill="none" stroke="#F0F6FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="44" y="26.5" fill="#F0F6FC" class="pill-text">Next.js</text>
+      </g>
+
+      <!-- 2. React (w=102, x=126) -->
+      <g transform="translate(126, 14)">
+        <rect width="102" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <g transform="translate(24, 22)" fill="none" stroke="#38BDF8" stroke-width="1.2">
+          <circle cx="0" cy="0" r="2" fill="#38BDF8" stroke="none"/>
+          <ellipse rx="10" ry="4"/>
+          <ellipse rx="10" ry="4" transform="rotate(60)"/>
+          <ellipse rx="10" ry="4" transform="rotate(120)"/>
+        </g>
+        <text x="44" y="26.5" fill="#F0F6FC" class="pill-text">React</text>
+      </g>
+
+      <!-- 3. Tailwind CSS (w=144, x=242) -->
+      <g transform="translate(242, 14)">
+        <rect width="144" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M 19 20 C 20.5 16 24 15.5 26 17.5 C 27.5 19 29 19.5 31 18 C 29.5 22 26 22.5 24 20.5 C 22.5 19 21 18.5 19 20 Z M 15 26 C 16.5 22 20 21.5 22 23.5 C 23.5 25 25 25.5 27 24 C 25.5 28 22 28.5 20 26.5 C 18.5 25 17 24.5 15 26 Z" fill="#38BDF8"/>
+        <text x="41" y="26.5" fill="#F0F6FC" class="pill-text">Tailwind CSS</text>
+      </g>
+
+      <!-- 4. GSAP (w=98, x=400) -->
+      <g transform="translate(400, 14)">
+        <rect width="98" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M 16 26 C 16 18 22 14 28 16 C 24 18 23 21 28 22 C 28 26 23 29 18 27" fill="none" stroke="#39D353" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="28" cy="22" r="2" fill="#39D353"/>
+        <text x="42" y="26.5" fill="#F0F6FC" class="pill-text">GSAP</text>
+      </g>
+
+      <!-- 5. Three.js (w=116, x=512) -->
+      <g transform="translate(512, 14)">
+        <rect width="116" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <polygon points="24,13 33,29 15,29" fill="none" stroke="#F0F6FC" stroke-width="1.4" stroke-linejoin="round"/>
+        <polygon points="24,29 19.5,21 28.5,21" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-linejoin="round"/>
+        <text x="43" y="26.5" fill="#F0F6FC" class="pill-text">Three.js</text>
+      </g>
+
+      <!-- 6. Firebase (w=118, x=642) -->
+      <g transform="translate(642, 14)">
+        <rect width="118" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M 18 28 L 21 15 L 25 22 L 29 18 L 31 28 L 24.5 31 Z" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linejoin="round"/>
+        <text x="42" y="26.5" fill="#F0F6FC" class="pill-text">Firebase</text>
+      </g>
+
+      <!-- 7. Python (w=108, x=774) -->
+      <g transform="translate(774, 14)">
+        <rect width="108" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M 24 14 C 20 14 20 17 20 19 L 25 19 L 25 20.5 L 18 20.5 C 16 20.5 15 22 15 24.5 C 15 27 16.5 28 18.5 28 L 20 28 L 20 25.5 C 20 23.5 21.5 22 23.5 22 L 27.5 22 C 29 22 30 21 30 19 L 30 16.5 C 30 15 28 14 24 14 Z" fill="none" stroke="#1994DB" stroke-width="1.3"/>
+        <circle cx="22" cy="16.5" r="1" fill="#38BDF8"/>
+        <text x="41" y="26.5" fill="#F0F6FC" class="pill-text">Python</text>
+      </g>
+
+      <!-- 8. Linux (w=98, x=896) -->
+      <g transform="translate(896, 14)">
+        <rect width="98" height="44" rx="14" fill="#0D1117" stroke="#1994DB" stroke-opacity="0.6" stroke-width="1.2"/>
+        <ellipse cx="24" cy="22" rx="6.5" ry="9" fill="none" stroke="#F0F6FC" stroke-width="1.3"/>
+        <circle cx="22" cy="18.5" r="1" fill="#38BDF8"/>
+        <circle cx="26" cy="18.5" r="1" fill="#38BDF8"/>
+        <path d="M 22 21.5 L 24 23.5 L 26 21.5" fill="none" stroke="#39D353" stroke-width="1.3" stroke-linecap="round"/>
+        <text x="41" y="26.5" fill="#F0F6FC" class="pill-text">Linux</text>
+      </g>
+    </g>
+  </defs>
+
+  <g mask="url(#edge-fade-mask)">
+    <g class="marquee-track">
+      <use href="#tech-sequence" x="0" y="0"/>
+      <use href="#tech-sequence" x="1008" y="0"/>
+    </g>
+  </g>
+</svg>
