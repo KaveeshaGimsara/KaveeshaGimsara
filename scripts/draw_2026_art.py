@@ -187,8 +187,9 @@ def cmd_preview() -> None:
         print(f"Painted dates : {planned[0][0]} -> {planned[-1][0]}")
 
 
-def day_timestamps(target_date: datetime.date, count: int) -> list[str]:
-    """Generate realistic sorted timestamps between 09:15:00 and 23:45:00."""
+def day_timestamps(target_date: datetime.date, count: int) -> list[tuple[int, str]]:
+    """Generate realistic sorted (unix_epoch, iso_str) timestamps between 09:15:00 and 23:45:00."""
+    tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
     start_sec = 9 * 3600 + 15 * 60
     end_sec = 23 * 3600 + 45 * 60
     span = end_sec - start_sec
@@ -200,7 +201,10 @@ def day_timestamps(target_date: datetime.date, count: int) -> list[str]:
         sec = min(start_sec + i * step + jitter, end_sec)
         hh, rem = divmod(sec, 3600)
         mm, ss = divmod(rem, 60)
-        stamps.append(f"{target_date.isoformat()} {hh:02d}:{mm:02d}:{ss:02d} {TIMEZONE_OFFSET}")
+        dt = datetime.datetime(target_date.year, target_date.month, target_date.day, hh, mm, ss, tzinfo=tz)
+        epoch = int(dt.timestamp())
+        iso_str = f"{target_date.isoformat()} {hh:02d}:{mm:02d}:{ss:02d} {TIMEZONE_OFFSET}"
+        stamps.append((epoch, iso_str))
     return stamps
 
 
@@ -245,17 +249,17 @@ def cmd_apply() -> None:
     commit_seq = 0
     for target_date, col, row, lvl, count in planned:
         stamps = day_timestamps(target_date, count)
-        for idx, ts in enumerate(stamps):
+        for idx, (epoch, iso_ts) in enumerate(stamps):
             commit_seq += 1
             msg = COMMIT_MESSAGES[(commit_seq + col + row) % len(COMMIT_MESSAGES)]
             full_msg = f"{msg} [{target_date.isoformat()} #{idx + 1}]"
-            log_lines.append(f"{ts} | col={col:02d} row={row} L{lvl} | {full_msg}")
+            log_lines.append(f"{iso_ts} | col={col:02d} row={row} L{lvl} | {full_msg}")
             blob_bytes = ("\n".join(log_lines) + "\n").encode("utf-8")
             msg_bytes = full_msg.encode("utf-8")
 
             header_lines = [f"commit refs/heads/main", f"mark :{commit_seq}"]
-            header_lines.append(f"author {AUTHOR_NAME} <{AUTHOR_EMAIL}> {ts}")
-            header_lines.append(f"committer {AUTHOR_NAME} <{AUTHOR_EMAIL}> {ts}")
+            header_lines.append(f"author {AUTHOR_NAME} <{AUTHOR_EMAIL}> {epoch} {TIMEZONE_OFFSET}")
+            header_lines.append(f"committer {AUTHOR_NAME} <{AUTHOR_EMAIL}> {epoch} {TIMEZONE_OFFSET}")
             header_lines.append(f"data {len(msg_bytes)}")
             stream_chunks.append(("\n".join(header_lines) + "\n").encode("utf-8"))
             stream_chunks.append(msg_bytes + b"\n")
